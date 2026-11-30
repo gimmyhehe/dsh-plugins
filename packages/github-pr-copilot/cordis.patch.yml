@@ -1,0 +1,13 @@
+# dsh-github-pr-copilot bundle layer: this file makes the package a
+# self-declaring DSH bundle (`dsh.bundle.patch` in package.json), so
+# `pnpm add link:…` plus one `dsh.profile.bundles` entry composes the plugin
+# on any profile — no manual `insert` rows in the user's cordis.patch.yml.
+- insert:
+    - id: github-pr-copilot
+      name: dsh-github-pr-copilot
+      config:
+        pollIntervalSec: 60
+        maxPulls: 50
+        ciGate: true
+        reviewPreset: ''
+        fixPreset: ''
